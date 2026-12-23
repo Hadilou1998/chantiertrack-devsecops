@@ -45,7 +45,10 @@ def chantiers():
     ville = request.args.get("ville", "")
     con = sqlite3.connect(DB)
     # Requete parametree
-    rows = con.execute("SELECT id, nom, ville FROM chantiers WHERE ville = ?", (ville,)).fetchall()
+    rows = con.execute(
+        "SELECT id, nom, ville FROM chantiers WHERE ville = ?",
+        (ville,)
+    ).fetchall()
     con.close()
     return {"resultats": rows}
 
